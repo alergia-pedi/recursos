@@ -437,7 +437,7 @@ document.addEventListener('change',e=>{if(e.target.matches('[data-key]')){if(e.t
 document.getElementById('petCount').addEventListener('input',()=>{petBlocks();makeSummary();});
 document.getElementById('goAntecedentes').addEventListener('click',()=>showPage('antecedentes'));
 document.getElementById('goMedical')?.addEventListener('click',()=>showPage('home'));
-document.getElementById('goNursing').addEventListener('click',()=>showPage('nursing'));
+document.getElementById('goNursing')?.addEventListener('click',()=>showPage('nursing'));
 document.getElementById('backPortalMedical').addEventListener('click',()=>showPage('welcome'));
 document.getElementById('backPortalNursing').addEventListener('click',()=>showPage('welcome'));
 document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>applyLanguage(b.dataset.lang)));
