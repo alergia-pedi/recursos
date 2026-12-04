@@ -85,12 +85,21 @@ font-size:13px;
     </div>
   </div>
   <h2 data-i18n="chooseResource">Selecciona el tipo de recurso</h2>
-<div class="tiles two" id="nursingTiles">
-<div class="catalog-message">Cargando recursos...</div>
-</div>
-  <p class="footer-note" data-i18n="portalNote">El idioma seleccionado se aplicará a los recursos disponibles.</p>
-</section>
+ 
+  <div class="tiles two">
+  <button class="tile" id="goNursing" type="button">
+    <span class="ico">👩‍⚕️</span>
+    <strong data-i18n="nursingResources">Recursos de enfermería</strong>
+    <small> </small>
+  </button>
 
+  <button class="tile" id="goMedical" type="button">
+    <span class="ico">🩺</span>
+    <strong data-i18n="medicalResources">Recursos médicos</strong>
+    <small> </small>
+  </button>
+</div>
+  
 <section id="nursing" class="page">
   <div class="toolbar"><button class="back" id="backPortalNursing" data-i18n="backPortal">← Volver al inicio</button></div>
   <div class="section-kicker" data-i18n="nursingResources">Recursos de enfermería</div>
