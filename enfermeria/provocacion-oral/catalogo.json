@@ -1,1 +1,272 @@
-
+{
+  "alimentos": [
+    {
+      "id": "leche",
+      "nombre": "Leche de vaca",
+      "unidad": "ml",
+      "tipo": "automatico",
+      "dosis": [
+        {"cantidad": 240}
+      ]
+    },
+    {
+      "id": "formula",
+      "nombre": "Fórmula láctea",
+      "unidad": "ml",
+      "tipo": "automatico",
+      "dosis": [
+        {"cantidad": 120}
+      ]
+    },
+    {
+      "id": "huevo",
+      "nombre": "Huevo cocido",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"edadMenorQue": 9, "cantidad": 60},
+        {"cantidad": 120}
+      ]
+    },
+    {
+      "id": "clara",
+      "nombre": "Clara de huevo cruda",
+      "unidad": "ml",
+      "tipo": "automatico",
+      "dosis": [
+        {"edadMenorQue": 5, "cantidad": 25},
+        {"cantidad": 50}
+      ]
+    },
+    {
+      "id": "almendra",
+      "nombre": "Almendra",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"edadMenorQue": 9, "cantidad": 20},
+        {"cantidad": 30}
+      ]
+    },
+    {
+      "id": "avellana",
+      "nombre": "Avellana",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"cantidad": 25}
+      ]
+    },
+    {
+      "id": "cacahuete",
+      "nombre": "Cacahuete",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"edadMenorQue": 5, "cantidad": 16},
+        {"cantidad": 20}
+      ]
+    },
+    {
+      "id": "nuez",
+      "nombre": "Nuez",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"cantidad": 24}
+      ]
+    },
+    {
+      "id": "pistacho",
+      "nombre": "Pistacho",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"cantidad": 20}
+      ]
+    },
+    {
+      "id": "anacardo",
+      "nombre": "Anacardo",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"cantidad": 20}
+      ]
+    },
+    {
+      "id": "girasol",
+      "nombre": "Semillas de girasol",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"cantidad": 17}
+      ]
+    },
+    {
+      "id": "calabaza",
+      "nombre": "Semillas de calabaza",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"cantidad": 12}
+      ]
+    },
+    {
+      "id": "sesamo",
+      "nombre": "Sésamo",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"cantidad": 19}
+      ]
+    },
+    {
+      "id": "pinones",
+      "nombre": "Piñones",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"edadMenorQue": 5, "cantidad": 18},
+        {"cantidad": 24}
+      ]
+    },
+    {
+      "id": "atun",
+      "nombre": "Pescado: atún",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"edadMenorQue": 9, "cantidad": 60},
+        {"cantidad": 120}
+      ]
+    },
+    {
+      "id": "lenguado",
+      "nombre": "Pescado: lenguado",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"edadMenorQue": 9, "cantidad": 60},
+        {"cantidad": 120}
+      ]
+    },
+    {
+      "id": "bacalao",
+      "nombre": "Pescado: bacalao",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"edadMenorQue": 9, "cantidad": 60},
+        {"cantidad": 120}
+      ]
+    },
+    {
+      "id": "salmon",
+      "nombre": "Pescado: salmón",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"edadMenorQue": 9, "cantidad": 60},
+        {"cantidad": 120}
+      ]
+    },
+    {
+      "id": "merluza",
+      "nombre": "Pescado: merluza",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"edadMenorQue": 9, "cantidad": 60},
+        {"cantidad": 120}
+      ]
+    },
+    {
+      "id": "gambas",
+      "nombre": "Gambas",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"edadMenorQue": 9, "cantidad": 25},
+        {"cantidad": 60}
+      ]
+    },
+    {
+      "id": "calamares",
+      "nombre": "Calamares",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"edadMenorQue": 9, "cantidad": 40},
+        {"cantidad": 80}
+      ]
+    },
+    {
+      "id": "mejillones",
+      "nombre": "Mejillones",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"edadMenorQue": 9, "cantidad": 40},
+        {"cantidad": 80}
+      ]
+    },
+    {
+      "id": "lentejas",
+      "nombre": "Lentejas",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"edadMenorQue": 5, "cantidad": 40},
+        {"cantidad": 80}
+      ]
+    },
+    {
+      "id": "garbanzos",
+      "nombre": "Garbanzos",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"edadMenorQue": 5, "cantidad": 40},
+        {"cantidad": 80}
+      ]
+    },
+    {
+      "id": "guisantes",
+      "nombre": "Guisantes",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"edadMenorQue": 5, "cantidad": 40},
+        {"cantidad": 80}
+      ]
+    },
+    {
+      "id": "judias",
+      "nombre": "Judías",
+      "unidad": "g",
+      "tipo": "automatico",
+      "dosis": [
+        {"edadMenorQue": 5, "cantidad": 40},
+        {"cantidad": 80}
+      ]
+    },
+    {
+      "id": "soja",
+      "nombre": "Leche de soja",
+      "unidad": "ml",
+      "tipo": "automatico",
+      "dosis": [
+        {"edadMenorQue": 5, "cantidad": 120},
+        {"cantidad": 240}
+      ]
+    },
+    {
+      "id": "fruta",
+      "nombre": "Frutas",
+      "unidad": "g",
+      "tipo": "manual",
+      "dosis": []
+    }
+  ]
+}
