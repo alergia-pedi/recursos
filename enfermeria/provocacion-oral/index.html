@@ -1,18 +1,171 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prueba de provocación oral</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prueba de provocación oral</title>
+
+    <!-- Conectar los estilos -->
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <h1>Prueba de provocación oral</h1>
-  <p>Herramienta de enfermería</p>
+    <!-- CABECERA -->
+    <header class="app-header">
+        <div class="header-content">
+            <div class="header-icon">+</div>
 
-  <script src="script.js"></script>
+            <div>
+                <h1>ALERGOLOGÍA PEDIÁTRICA</h1>
+                <p>Prueba de provocación oral</p>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container">
+
+        <div class="page-heading">
+            <h2>Prueba de provocación oral</h2>
+            <p>Configuración de la prueba y cálculo de dosis</p>
+        </div>
+
+
+        <!-- 01. DATOS DEL PACIENTE -->
+        <section class="card">
+
+            <h3 class="card-title">01 · Datos del paciente</h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="nombre">Nombre del paciente</label>
+                    <input type="text" id="nombre">
+                </div>
+
+                <div class="form-group">
+                    <label for="fecha">Fecha</label>
+                    <input type="date" id="fecha">
+                </div>
+
+                <div class="form-group">
+                    <label for="edad">Edad (años)</label>
+                    <input type="number" id="edad" min="0" step="0.1">
+                </div>
+
+                <div class="form-group">
+                    <label for="peso">Peso (kg)</label>
+                    <input type="number" id="peso" min="0" step="0.1">
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="pesoDesconocido">
+                    Peso desconocido
+                </label>
+            </div>
+
+        </section>
+
+
+        <!-- 02. CONFIGURACIÓN DE LA PRUEBA -->
+        <section class="card">
+
+            <h3 class="card-title">02 · Configuración de la provocación</h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="alimento">Alimento</label>
+                    <select id="alimento">
+                        <option value="">Seleccionar alimento...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="fracciones">Protocolo</label>
+                    <select id="fracciones">
+                        <option value="4">4 tomas</option>
+                        <option value="6">6 tomas</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="dose-panel">
+
+                <div>
+                    <span class="dose-label">Dosis total</span>
+                    <div class="dose-value" id="dosisTotal">—</div>
+                </div>
+
+                <div id="dosisManual" hidden>
+                    <label for="dosisIntroducida">Introducir dosis total (g)</label>
+                    <input type="number" id="dosisIntroducida" min="0" step="0.1">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 03. RESULTADOS -->
+        <section class="card">
+
+            <h3 class="card-title">03 · Protocolo de administración</h3>
+
+            <div id="resultado">
+
+                <p class="empty-message">
+                    Introduce la edad y selecciona un alimento
+                    para configurar el protocolo.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 04. MEDICACIÓN -->
+        <section class="card">
+
+            <h3 class="card-title">04 · Medicación de rescate</h3>
+
+            <p class="section-description">
+                Las dosis se calcularán según el protocolo validado
+                y los datos disponibles del paciente.
+            </p>
+
+            <div id="medicacion">
+                <p class="empty-message">
+                    Pendiente de calcular.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- ACCIONES -->
+        <div class="actions">
+
+            <button type="button" class="btn-primary" id="generarPDF">
+                Generar informe PDF
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
 </body>
 </html>
-
