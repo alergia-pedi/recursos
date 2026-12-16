@@ -30,3 +30,116 @@ body {
     font-size: 15px;
     line-height: 1.5;
 }
+
+/* =================================
+   2. TARJETAS
+================================= */
+
+.card {
+    background: var(--color-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    padding: 24px;
+    box-shadow: var(--sombra);
+    margin-bottom: 20px;
+}
+
+.card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--color-principal);
+    margin: 0 0 18px 0;
+}
+
+
+/* =================================
+   3. CAMPOS DEL FORMULARIO
+================================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--color-texto);
+}
+
+input,
+select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--color-texto);
+    font-size: 15px;
+    font-family: inherit;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--color-secundario);
+    box-shadow: 0 0 0 3px rgba(40, 122, 140, 0.12);
+}
+
+
+/* =================================
+   4. BOTONES
+================================= */
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--color-principal);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #24566F;
+}
+
+.btn-secondary {
+    background: #E8EFF3;
+    color: var(--color-principal);
+}
+
+.btn-secondary:hover {
+    background: #DCE7ED;
+}
+
+
+/* =================================
+   5. DISEÑO ADAPTABLE
+================================= */
+
+@media (max-width: 600px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+}
