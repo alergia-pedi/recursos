@@ -217,6 +217,7 @@ const protocolo6 = [
 // 9. CALCULAR Y MOSTRAR EL PROTOCOLO
 // =====================================
 
+
 function actualizarProtocolo() {
 
     const idAlimento = document.getElementById('alimento').value;
@@ -252,55 +253,48 @@ function actualizarProtocolo() {
     }
 
     const protocolo = numeroTomas === "4" ? protocolo4 : protocolo6;
-
-    // Número de decimales según el protocolo
     const decimales = numeroTomas === "4" ? 0 : 1;
 
     let acumulado = 0;
 
-    let tabla = `
-        <div class="table-container">
-        <table class="dose-table">
-            <thead>
-                <tr>
-                    <th>Toma</th>
-                    <th>Fracción</th>
-                    <th>Dosis</th>
-                    <th>Dosis acumulada</th>
-                    <th>Tiempo</th>
-                </tr>
-            </thead>
-            <tbody>
-    `;
+    let tarjetas = '<div class="dose-cards">';
 
     protocolo.forEach(function(paso, indice) {
 
         const cantidad = dosisTotal * paso.porcentaje;
-
         acumulado += cantidad;
 
         const tiempo = indice * 30;
+        const porcentaje = (paso.porcentaje * 100).toFixed(1);
 
-        tabla += `
-            <tr>
-                <td>${indice + 1}</td>
-                <td>${paso.fraccion}</td>
-                <td>${cantidad.toFixed(decimales)} ${alimento.unidad}</td>
-                <td>${acumulado.toFixed(decimales)} ${alimento.unidad}</td>
-                <td>${tiempo} min</td>
-            </tr>
+        tarjetas += `
+            <article class="dose-card">
+
+                <div class="dose-card-number">
+                    Toma ${indice + 1}
+                </div>
+
+                <div class="dose-card-amount">
+                    ${cantidad.toFixed(decimales)} ${alimento.unidad}
+                </div>
+
+                <div class="dose-card-details">
+                    <p>Fracción: ${paso.fraccion}</p>
+                    <p>Porcentaje: ${porcentaje} %</p>
+                    <p>Acumulada: ${acumulado.toFixed(decimales)} ${alimento.unidad}</p>
+                    <p>Tiempo: ${tiempo} min</p>
+                </div>
+
+            </article>
         `;
 
     });
 
-    tabla += `
-            </tbody>
-        </table>
-        </div>
-    `;
+    tarjetas += '</div>';
 
-    resultado.innerHTML = tabla;
+    resultado.innerHTML = tarjetas;
 }
+
 
 
 // =====================================
