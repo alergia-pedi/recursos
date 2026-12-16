@@ -322,3 +322,39 @@ button {
     margin-right: 10px;
     vertical-align: middle;
 }
+/* =================================
+   13. TABLA DE DOSIFICACIÓN
+================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.dose-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.dose-table th {
+    background: var(--color-principal);
+    color: white;
+    padding: 12px 10px;
+    text-align: center;
+}
+
+.dose-table td {
+    border-bottom: 1px solid var(--color-borde);
+    padding: 13px 10px;
+    text-align: center;
+}
+
+.dose-table tbody tr:nth-child(even) {
+    background: #F5F8FA;
+}
+
+.dose-table tbody tr:hover {
+    background: #EAF2F6;
+}
