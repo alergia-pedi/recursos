@@ -269,7 +269,17 @@ button {
 }
 
 .actions .btn-primary {
-    min-width: 210px;
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--color-principal);
+    color: white;
+    font-size: 16px;
+    border-radius: 10px;
+    box-shadow: var(--sombra);
+}
+
+.actions .btn-primary:hover {
+    background: #24566F;
 }
 
 
