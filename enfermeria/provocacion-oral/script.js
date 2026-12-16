@@ -190,3 +190,139 @@ document.getElementById('dosisIntroducida').addEventListener(
 // =====================================
 
 document.addEventListener('DOMContentLoaded', cargarCatalogo);
+
+
+ // =====================================
+ // 8. CONFIGURACIÓN DE LOS PROTOCOLOS
+ // =====================================
+
+const protocolo4 = [
+    { fraccion: "1/12", porcentaje: 1 / 12 },
+    { fraccion: "1/6", porcentaje: 1 / 6 },
+    { fraccion: "1/4", porcentaje: 1 / 4 },
+    { fraccion: "1/2", porcentaje: 1 / 2 }
+];
+
+const protocolo6 = [
+    { fraccion: "1 %", porcentaje: 0.01 },
+    { fraccion: "4 %", porcentaje: 0.04 },
+    { fraccion: "10 %", porcentaje: 0.10 },
+    { fraccion: "20 %", porcentaje: 0.20 },
+    { fraccion: "30 %", porcentaje: 0.30 },
+    { fraccion: "35 %", porcentaje: 0.35 }
+];
+
+
+// =====================================
+// 9. CALCULAR Y MOSTRAR EL PROTOCOLO
+// =====================================
+
+function actualizarProtocolo() {
+
+    const idAlimento = document.getElementById('alimento').value;
+    const edad = parseFloat(document.getElementById('edad').value);
+    const numeroTomas = document.getElementById('fracciones').value;
+    const resultado = document.getElementById('resultado');
+
+    if (!idAlimento) {
+        resultado.innerHTML = '<p class="empty-message">Selecciona un alimento.</p>';
+        return;
+    }
+
+    const alimento = catalogo.find(function(item) {
+        return item.id === idAlimento;
+    });
+
+    let dosisTotal;
+
+    if (alimento.tipo === 'manual') {
+        dosisTotal = parseFloat(document.getElementById('dosisIntroducida').value);
+    } else {
+        if (isNaN(edad) || edad < 0) {
+            resultado.innerHTML = '<p class="empty-message">Introduce la edad.</p>';
+            return;
+        }
+
+        dosisTotal = obtenerDosis(alimento, edad);
+    }
+
+    if (dosisTotal === null || isNaN(dosisTotal) || dosisTotal <= 0) {
+        resultado.innerHTML = '<p class="empty-message">Introduce una dosis total válida.</p>';
+        return;
+    }
+
+    const protocolo = numeroTomas === "4" ? protocolo4 : protocolo6;
+
+    // Número de decimales según el protocolo
+    const decimales = numeroTomas === "4" ? 0 : 1;
+
+    let acumulado = 0;
+
+    let tabla = `
+        <div class="table-container">
+        <table class="dose-table">
+            <thead>
+                <tr>
+                    <th>Toma</th>
+                    <th>Fracción</th>
+                    <th>Dosis</th>
+                    <th>Dosis acumulada</th>
+                    <th>Tiempo</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+
+    protocolo.forEach(function(paso, indice) {
+
+        const cantidad = dosisTotal * paso.porcentaje;
+
+        acumulado += cantidad;
+
+        const tiempo = indice * 30;
+
+        tabla += `
+            <tr>
+                <td>${indice + 1}</td>
+                <td>${paso.fraccion}</td>
+                <td>${cantidad.toFixed(decimales)} ${alimento.unidad}</td>
+                <td>${acumulado.toFixed(decimales)} ${alimento.unidad}</td>
+                <td>${tiempo} min</td>
+            </tr>
+        `;
+
+    });
+
+    tabla += `
+            </tbody>
+        </table>
+        </div>
+    `;
+
+    resultado.innerHTML = tabla;
+}
+
+
+// =====================================
+// 10. ACTUALIZAR AL CAMBIAR LOS DATOS
+// =====================================
+
+document.getElementById('alimento').addEventListener(
+    'change',
+    actualizarProtocolo
+);
+
+document.getElementById('edad').addEventListener(
+    'input',
+    actualizarProtocolo
+);
+
+document.getElementById('dosisIntroducida').addEventListener(
+    'input',
+    actualizarProtocolo
+);
+
+document.getElementById('fracciones').addEventListener(
+    'change',
+    actualizarProtocolo
+);
