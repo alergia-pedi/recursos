@@ -404,3 +404,26 @@ function actualizarMedicacion() {
         </div>
     `;
 }
+
+
+/* =====================================
+   13. GESTIONAR PESO DESCONOCIDO
+===================================== */
+
+function actualizarEstadoPeso() {
+
+    const pesoDesconocido = document.getElementById('pesoDesconocido').checked;
+    const campoPeso = document.getElementById('peso');
+
+    campoPeso.disabled = pesoDesconocido;
+}
+
+// Aplicar el estado inicial
+actualizarEstadoPeso();
+
+// Actualizar al cambiar la casilla
+document.getElementById('pesoDesconocido').addEventListener(
+    'change',
+    actualizarEstadoPeso
+);
+
