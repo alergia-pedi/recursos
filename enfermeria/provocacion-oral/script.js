@@ -320,3 +320,66 @@ document.getElementById('fracciones').addEventListener(
     'change',
     actualizarProtocolo
 );
+
+/* =====================================
+   11. CALCULAR MEDICACIÓN DE RESCATE
+===================================== */
+
+function actualizarMedicacion() {
+
+    const edad = parseFloat(document.getElementById('edad').value);
+    const peso = parseFloat(document.getElementById('peso').value);
+    const pesoDesconocido = document.getElementById('pesoDesconocido').checked;
+
+    const medicacion = document.getElementById('medicacion');
+
+    // Comprobar que se ha introducido la edad
+    if (isNaN(edad) || edad < 0) {
+        medicacion.innerHTML = '<p class="empty-message">Introduce la edad para calcular la cetirizina.</p>';
+        return;
+    }
+
+    // Calcular cetirizina según la edad
+    let cetirizina;
+
+    if (edad < 5) {
+        cetirizina = 2.5;
+    } else if (edad <= 9) {
+        cetirizina = 5;
+    } else {
+        cetirizina = 10;
+    }
+
+    // Calcular adrenalina si conocemos el peso
+    let adrenalina = '';
+
+    if (!pesoDesconocido && !isNaN(peso) && peso > 0) {
+        adrenalina = Math.min(peso * 0.01, 0.5).toFixed(2);
+    }
+
+    // Mostrar resultados
+    medicacion.innerHTML = `
+        <div class="medication-grid">
+
+            <article class="dose-card">
+                <div class="dose-card-number">Adrenalina IM</div>
+                <div class="dose-card-amount">
+                    ${adrenalina !== '' ? adrenalina + ' mg' : '________'}
+                </div>
+                <div class="dose-card-details">
+                    <p>0,01 mg/kg</p>
+                    <p>Máximo: 0,5 mg</p>
+                </div>
+            </article>
+
+            <article class="dose-card">
+                <div class="dose-card-number">Cetirizina</div>
+                <div class="dose-card-amount">${cetirizina} mg</div>
+                <div class="dose-card-details">
+                    <p>Según edad</p>
+                </div>
+            </article>
+
+        </div>
+    `;
+}
