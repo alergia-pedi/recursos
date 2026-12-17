@@ -321,6 +321,27 @@ document.getElementById('fracciones').addEventListener(
     actualizarProtocolo
 );
 
+
+// =====================================
+// 12. ACTUALIZAR LA MEDICACIÓN
+// =====================================
+
+document.getElementById('edad').addEventListener(
+    'input',
+    actualizarMedicacion
+);
+
+document.getElementById('peso').addEventListener(
+    'input',
+    actualizarMedicacion
+);
+
+document.getElementById('pesoDesconocido').addEventListener(
+    'change',
+    actualizarMedicacion
+);
+
+
 /* =====================================
    11. CALCULAR MEDICACIÓN DE RESCATE
 ===================================== */
