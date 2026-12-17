@@ -417,3 +417,89 @@ button {
         grid-template-columns: 1fr;
     }
 }
+
+/* =====================================
+   INFORME PDF / IMPRESIÓN
+===================================== */
+
+/* Ocultar el informe durante el uso normal */
+.print-only {
+    display: none;
+}
+
+/* Configuración al imprimir */
+@media print {
+
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    body {
+        background: white;
+        color: black;
+        font-size: 11pt;
+    }
+
+    /* Ocultar la calculadora */
+    .app-header,
+    .container > *:not(#informePDF) {
+        display: none !important;
+    }
+
+    /* Mostrar el informe */
+    .print-only {
+        display: block !important;
+    }
+
+    #informePDF {
+        width: 100%;
+        color: black;
+        font-family: Arial, sans-serif;
+    }
+
+    #informePDF h1 {
+        font-size: 18pt;
+        text-align: center;
+        margin-bottom: 5px;
+    }
+
+    #informePDF h2 {
+        font-size: 14pt;
+        border-bottom: 1px solid black;
+        padding-bottom: 5px;
+        margin-top: 22px;
+    }
+
+    #informePDF p {
+        margin: 6px 0;
+    }
+
+    #informePDF table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        font-size: 10pt;
+    }
+
+    #informePDF th,
+    #informePDF td {
+        border: 1px solid black;
+        padding: 7px;
+        text-align: center;
+    }
+
+    #informePDF th {
+        font-weight: bold;
+        background: #EEEEEE !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    #informePDF .observaciones {
+        margin-top: 25px;
+        border: 1px solid black;
+        min-height: 100px;
+        padding: 10px;
+    }
+}
