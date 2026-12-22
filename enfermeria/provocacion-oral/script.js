@@ -615,9 +615,12 @@ informe.innerHTML = `
 
         <h2>2. Alimento y dosis total</h2>
 
-        <p><strong>Alimento:</strong> ${alimento.nombre}</p>
-        <p><strong>Dosis total:</strong> ${dosisTotal} ${alimento.unidad}</p>
-        <p><strong>Protocolo:</strong> ${numeroTomas} tomas</p>
+        <p class="food-name">
+    <strong>Alimento:</strong> ${alimento.nombre}
+</p>
+
+<p><strong>Dosis total:</strong> ${dosisTotal} ${alimento.unidad}</p>
+<p><strong>Protocolo:</strong> ${numeroTomas} tomas</p>
 
         <h2>3. Protocolo de administración</h2>
 
