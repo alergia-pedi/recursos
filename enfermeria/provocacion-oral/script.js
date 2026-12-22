@@ -562,23 +562,26 @@ async function generarInformePDF() {
 
 
 informe.innerHTML = `
-    <div class="hospital-header">
 
-        <img
-            src="${hospital.logo}"
-            alt="Logotipo ${hospital.nombre}"
-            class="hospital-logo"
-        >
+<table class="hospital-header-table">
+    <tr>
+        <td class="hospital-logo-cell">
+            <img
+                src="${hospital.logo}"
+                alt="Logotipo ${hospital.nombre}"
+                class="hospital-logo"
+            >
+        </td>
 
-        <div class="hospital-info">
+        <td class="hospital-info-cell">
             <h1 style="color: ${hospital.color};">
                 ${hospital.nombre}
             </h1>
+            <p>SERVICIO DE PEDIATRÍA - ALERGOLOGÍA PEDIÁTRICA</p>
+        </td>
+    </tr>
+</table>
 
-            <p>SERVICIO DE PEDIATRIA - ALERGOLOGÍA PEDIÁTRICA</p>
-        </div>
-
-    </div>
 
     <h2 class="report-title">
         INFORME DE PRUEBA DE PROVOCACIÓN ORAL
