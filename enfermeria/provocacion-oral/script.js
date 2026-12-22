@@ -560,14 +560,30 @@ function generarInformePDF() {
     const informe = document.getElementById('informePDF');
 
 
+
 informe.innerHTML = `
-    <h1>${hospital.nombre}</h1>
-    <p style="text-align:center; font-weight:bold;">
-        SERVICIO DE PEDIATRIA-ALERGOLOGÍA PEDIÁTRICA
-    </p>
-    <p style="text-align:center;">
+    <div class="hospital-header">
+
+        <img
+            src="${hospital.logo}"
+            alt="Logotipo ${hospital.nombre}"
+            class="hospital-logo"
+        >
+
+        <div class="hospital-info">
+            <h1 style="color: ${hospital.color};">
+                ${hospital.nombre}
+            </h1>
+
+            <p>SERVICIO DE PEDIATRIA - ALERGOLOGÍA PEDIÁTRICA</p>
+        </div>
+
+    </div>
+
+    <h2 class="report-title">
         INFORME DE PRUEBA DE PROVOCACIÓN ORAL
-    </p>
+    </h2>
+`;
       
 <h2>1. Datos del paciente</h2>
 
