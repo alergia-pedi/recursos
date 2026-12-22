@@ -628,10 +628,14 @@ button {
     text-align: left !important;
 }
 
-#informePDF .food-name {
+#informePDF p.food-name {
     text-align: left !important;
-    font-weight: normal;
+    font-weight: normal !important;
     border: none !important;
     padding: 0;
     margin: 5px 0;
+}
+
+#informePDF p.food-name span {
+    font-weight: normal !important;
 }
