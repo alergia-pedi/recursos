@@ -418,16 +418,15 @@ button {
     }
 }
 
+
 /* =====================================
    INFORME PDF / IMPRESIÓN
 ===================================== */
 
-/* Ocultar el informe durante el uso normal */
 .print-only {
     display: none;
 }
 
-/* Configuración al imprimir */
 @media print {
 
     @page {
@@ -437,69 +436,100 @@ button {
 
     body {
         background: white;
-        color: black;
-        font-size: 11pt;
+        color: #222;
+        font-family: Arial, sans-serif;
+        font-size: 10pt;
+        line-height: 1.4;
     }
 
-    /* Ocultar la calculadora */
     .app-header,
     .container > *:not(#informePDF) {
         display: none !important;
     }
 
-    /* Mostrar el informe */
     .print-only {
         display: block !important;
     }
 
     #informePDF {
         width: 100%;
-        color: black;
-        font-family: Arial, sans-serif;
+        color: #222;
     }
+
+    /* CABECERA */
 
     #informePDF h1 {
-        font-size: 18pt;
+        font-size: 17pt;
+        color: #173B50;
         text-align: center;
-        margin-bottom: 5px;
+        letter-spacing: 1px;
+        margin: 0 0 5px;
     }
 
+    #informePDF > p:first-of-type {
+        text-align: center;
+        font-size: 11pt;
+        font-weight: bold;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #173B50;
+    }
+
+    /* TÍTULOS DE SECCIÓN */
+
     #informePDF h2 {
-        font-size: 14pt;
-        border-bottom: 1px solid black;
+        font-size: 11pt;
+        color: #173B50;
+        border-bottom: 1px solid #999;
         padding-bottom: 5px;
-        margin-top: 22px;
+        margin-top: 20px;
+        margin-bottom: 10px;
     }
 
     #informePDF p {
-        margin: 6px 0;
+        margin: 5px 0;
     }
+
+    /* TABLA DE ADMINISTRACIÓN */
 
     #informePDF table {
         width: 100%;
         border-collapse: collapse;
         margin-top: 10px;
-        font-size: 10pt;
+        font-size: 9pt;
     }
 
     #informePDF th,
     #informePDF td {
-        border: 1px solid black;
-        padding: 7px;
+        border: 1px solid #777;
+        padding: 7px 5px;
         text-align: center;
     }
 
     #informePDF th {
+        background: #EAEAEA !important;
         font-weight: bold;
-        background: #EEEEEE !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
 
+    #informePDF tr {
+        page-break-inside: avoid;
+    }
+
+    /* OBSERVACIONES */
+
     #informePDF .observaciones {
-        margin-top: 25px;
-        border: 1px solid black;
+        margin-top: 10px;
+        border: 1px solid #777;
         min-height: 100px;
         padding: 10px;
     }
+
+    /* EVITAR CORTES INNECESARIOS */
+
+    #informePDF h2 {
+        page-break-after: avoid;
+    }
+
 }
