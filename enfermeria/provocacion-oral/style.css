@@ -576,6 +576,7 @@ button {
     text-align: left;
     letter-spacing: 0;
     margin: 0 0 5px;
+   color: var(--color-principal, #173B50) !important;
 }
 
 #informePDF .hospital-info-cell p {
