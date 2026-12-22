@@ -477,14 +477,14 @@ button {
 
     /* TÍTULOS DE SECCIÓN */
 
-    #informePDF h2 {
-        font-size: 11pt;
-        color: #173B50;
-        border-bottom: 1px solid #999;
-        padding-bottom: 5px;
-        margin-top: 20px;
-        margin-bottom: 10px;
-    }
+   #informePDF h2 {
+    font-size: 11pt;
+    color: var(--color-principal, #173B50);
+    border-bottom: 1px solid var(--color-secundario, #999);
+    padding-bottom: 5px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
 
     #informePDF p {
         margin: 5px 0;
