@@ -567,11 +567,19 @@ informe.innerHTML = `
     <tr>
         <td class="hospital-logo-cell">
             <img
-                src="${hospital.logo}"
-                alt="Logotipo ${hospital.nombre}"
-                class="hospital-logo"
-            >
-        </td>
+    src="${hospital.logo}"
+    alt="Logotipo ${hospital.nombre}"
+    class="hospital-logo"
+    style="
+        width: 120px;
+        height: 60px;
+        max-width: 120px;
+        max-height: 60px;
+        object-fit: contain;
+    "
+>
+
+</td>
 
         <td class="hospital-info-cell">
             <h1 style="color: ${hospital.color};">
