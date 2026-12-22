@@ -615,8 +615,8 @@ informe.innerHTML = `
 
         <h2>2. Alimento y dosis total</h2>
 
-        <p class="food-name">
-    <strong>Alimento:</strong> ${alimento.nombre}
+<p class="food-name">
+    <strong>Alimento:</strong> <span>${alimento.nombre}</span>
 </p>
 
 <p><strong>Dosis total:</strong> ${dosisTotal} ${alimento.unidad}</p>
