@@ -455,7 +455,7 @@ document.getElementById('pesoDesconocido').addEventListener(
    14. GENERAR INFORME PDF
 ===================================== */
 
-function generarInformePDF() {
+async function generarInformePDF() {
 
     // 1. Recuperar los datos del paciente
     const nombre = document.getElementById('nombre').value;
@@ -639,8 +639,27 @@ informe.innerHTML = `
         </p>
     `;
 
-    // 9. Abrir la ventana de impresión
-    window.print();
+// 9. Esperar a que se carguen las imágenes
+
+const imagenes = informe.querySelectorAll('img');
+
+await Promise.all(
+    Array.from(imagenes).map(function(imagen) {
+
+        if (imagen.complete) {
+            return Promise.resolve();
+        }
+
+        return new Promise(function(resolve) {
+            imagen.onload = resolve;
+            imagen.onerror = resolve;
+        });
+
+    })
+);
+
+// 10. Abrir la ventana de impresión
+window.print();
 }
 
 
