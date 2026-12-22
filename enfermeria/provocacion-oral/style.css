@@ -537,29 +537,39 @@ button {
     margin-top: 5px;
     font-size: 10pt;
 
-      /* CABECERA DEL HOSPITAL */
+  
+/* CABECERA DEL HOSPITAL */
 
 #informePDF .hospital-header {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding-bottom: 12px;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 20px;
+    width: 100%;
+    padding: 8px 0 14px;
     border-bottom: 3px solid #173B50;
 }
 
 #informePDF .hospital-logo {
+    display: block;
+    flex: 0 0 125px;
     width: 125px;
+    height: 65px;
+    max-width: 125px;
     max-height: 65px;
     object-fit: contain;
+    object-position: center;
 }
 
 #informePDF .hospital-info {
     flex: 1;
+    min-width: 0;
 }
 
 #informePDF .hospital-info h1 {
     font-size: 15pt;
-    text-align: left;
+    text-align: left !important;
     letter-spacing: 0;
     margin: 0 0 5px;
 }
