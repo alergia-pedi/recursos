@@ -464,6 +464,17 @@ function generarInformePDF() {
 
     const idAlimento = document.getElementById('alimento').value;
     const numeroTomas = document.getElementById('fracciones').value;
+  
+    // Recuperar el hospital seleccionado
+    const idHospital = document.getElementById('hospital').value;
+
+    if (!idHospital || !hospitales[idHospital]) {
+        alert('Selecciona un hospital antes de generar el informe.');
+        return;
+    }
+
+    const hospital = hospitales[idHospital];
+
 
     // 2. Comprobar los datos necesarios
     if (!idAlimento || isNaN(edad) || edad < 0) {
@@ -546,12 +557,15 @@ function generarInformePDF() {
     // 8. Construir el informe
     const informe = document.getElementById('informePDF');
 
-    informe.innerHTML = `
-        <h1>ALERGOLOGÍA PEDIÁTRICA</h1>
-        <p style="text-align:center;">
-            INFORME DE PRUEBA DE PROVOCACIÓN ORAL
-        </p>
 
+informe.innerHTML = `
+    <h1>${hospital.nombre}</h1>
+    <p style="text-align:center; font-weight:bold;">
+        SERVICIO DE ALERGOLOGÍA PEDIÁTRICA
+    </p>
+    <p style="text-align:center;">
+        INFORME DE PRUEBA DE PROVOCACIÓN ORAL
+    </p>
       
 <h2>1. Datos del paciente</h2>
 
