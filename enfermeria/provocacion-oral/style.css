@@ -627,3 +627,11 @@ button {
 #informePDF table.hospital-header-table .hospital-info-cell h1 {
     text-align: left !important;
 }
+
+#informePDF .food-name {
+    text-align: left !important;
+    font-weight: normal;
+    border: none !important;
+    padding: 0;
+    margin: 5px 0;
+}
