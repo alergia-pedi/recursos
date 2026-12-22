@@ -561,7 +561,7 @@ function generarInformePDF() {
 informe.innerHTML = `
     <h1>${hospital.nombre}</h1>
     <p style="text-align:center; font-weight:bold;">
-        SERVICIO DE ALERGOLOGÍA PEDIÁTRICA
+        SERVICIO DE PEDIATRIA-ALERGOLOGÍA PEDIÁTRICA
     </p>
     <p style="text-align:center;">
         INFORME DE PRUEBA DE PROVOCACIÓN ORAL
