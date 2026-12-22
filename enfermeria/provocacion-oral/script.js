@@ -477,7 +477,17 @@ async function generarInformePDF() {
 
     const hospital = hospitales[idHospital];
 
+// Aplicar los colores corporativos al informe
+informe.style.setProperty(
+    '--color-principal',
+    hospital.colorPrincipal
+);
 
+informe.style.setProperty(
+    '--color-secundario',
+    hospital.colorSecundario
+);
+    
     // 2. Comprobar los datos necesarios
     if (!idAlimento || isNaN(edad) || edad < 0) {
         alert('Selecciona un alimento e introduce una edad válida.');
