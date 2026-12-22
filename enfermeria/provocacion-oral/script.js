@@ -531,16 +531,24 @@ function generarInformePDF() {
             INFORME DE PRUEBA DE PROVOCACIÓN ORAL
         </p>
 
-        <h2>1. Datos del paciente</h2>
+      
+<h2>1. Datos del paciente</h2>
 
-        <p><strong>Nombre:</strong> ${nombreSeguro.innerHTML}</p>
-        <p><strong>Fecha:</strong> ${fechaFormateada}</p>
-        <p><strong>Edad:</strong> ${edad} años</p>
-        <p><strong>Peso:</strong> ${
+<table class="patient-table">
+    <tr>
+        <td><strong>Nombre:</strong> ${nombreSeguro.innerHTML}</td>
+        <td><strong>Fecha:</strong> ${fechaFormateada}</td>
+    </tr>
+    <tr>
+        <td><strong>Edad:</strong> ${edad} años</td>
+        <td><strong>Peso:</strong> ${
             pesoDesconocido || isNaN(peso) || peso <= 0
                 ? 'No disponible'
                 : peso + ' kg'
-        }</p>
+        }</td>
+    </tr>
+</table>
+
 
         <h2>2. Alimento y dosis total</h2>
 
