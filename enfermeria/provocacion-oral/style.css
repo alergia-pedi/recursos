@@ -536,6 +536,45 @@ button {
     border: none;
     margin-top: 5px;
     font-size: 10pt;
+
+      /* CABECERA DEL HOSPITAL */
+
+#informePDF .hospital-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #173B50;
+}
+
+#informePDF .hospital-logo {
+    width: 125px;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+#informePDF .hospital-info {
+    flex: 1;
+}
+
+#informePDF .hospital-info h1 {
+    font-size: 15pt;
+    text-align: left;
+    letter-spacing: 0;
+    margin: 0 0 5px;
+}
+
+#informePDF .hospital-info p {
+    font-size: 9pt;
+    margin: 0;
+}
+
+#informePDF .report-title {
+    text-align: center;
+    margin-top: 15px;
+    border-bottom: none;
+}
+      
 }
 
 #informePDF .patient-table td {
