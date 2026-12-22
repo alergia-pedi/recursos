@@ -606,7 +606,7 @@ button {
     width: 100%;
     border: none !important;
     border-collapse: collapse;
-    border-bottom: 3px solid var(--color-principal) !important;
+    border-bottom: none;
     margin: 0 0 15px;
 }
 
