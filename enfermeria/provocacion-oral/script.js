@@ -10,23 +10,23 @@ let catalogo = [];
 // CATÁLOGO DE HOSPITALES
 // =====================================
 
-
 const hospitales = {
 
     granollers: {
         nombre: 'Hospital General de Granollers',
         logo: './hospitales/granollers.png',
-        color: '#173B50'
+        colorPrincipal: '#00257A',
+        colorSecundario: '#5BC6E8'
     },
 
     vic: {
         nombre: 'Hospital Universitari de Vic',
         logo: './hospitales/vic.jpg',
-        color: '#087095'
+        colorPrincipal: '#005F86',
+        colorSecundario: '#000000'
     }
 
 };
-
 
 
 // =====================================
