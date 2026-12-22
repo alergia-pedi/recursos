@@ -583,7 +583,6 @@ informe.innerHTML = `
     <h2 class="report-title">
         INFORME DE PRUEBA DE PROVOCACIÓN ORAL
     </h2>
-`;
       
 <h2>1. Datos del paciente</h2>
 
