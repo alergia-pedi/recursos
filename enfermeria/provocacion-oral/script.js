@@ -563,7 +563,7 @@ async function generarInformePDF() {
 
 informe.innerHTML = `
 
-<table class="hospital-header-table">
+<table class="hospital-header-table" style="border-bottom: 3px solid ${hospital.colorPrincipal};">
     <tr>
         <td class="hospital-logo-cell">
             <img
