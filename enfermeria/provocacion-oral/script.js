@@ -591,7 +591,7 @@ informe.innerHTML = `
 </td>
 
         <td class="hospital-info-cell">
-            <h1 style="color: ${hospital.color};">
+            <h1 style="color: ${hospital.colorPrincipal};">
                 ${hospital.nombre}
             </h1>
             <p>SERVICIO DE PEDIATRÍA - ALERGOLOGÍA PEDIÁTRICA</p>
