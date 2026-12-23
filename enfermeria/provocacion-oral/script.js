@@ -363,7 +363,8 @@ document.getElementById('pesoDesconocido').addEventListener(
     'change',
     actualizarMedicacion
 );
-
+// Mostrar la medicación al abrir la aplicación
+actualizarMedicacion();
 
 /* =====================================
    11. CALCULAR MEDICACIÓN DE RESCATE
