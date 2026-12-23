@@ -591,8 +591,6 @@ button {
     border-bottom: none;
 }
       
-}
-
 #informePDF .patient-table td {
     border: none;
     text-align: left;
@@ -600,35 +598,6 @@ button {
     padding: 5px 8px;
 }
    
-
-/* CORRECCIÓN DE LA CABECERA CORPORATIVA */
-
-#informePDF table.hospital-header-table {
-    width: 100%;
-    border: none !important;
-    border-collapse: collapse;
-    border-bottom: none;
-    margin: 0 0 15px;
-}
-
-#informePDF table.hospital-header-table td {
-    border: none !important;
-    padding: 8px 5px 14px;
-    vertical-align: middle;
-}
-
-#informePDF table.hospital-header-table .hospital-logo-cell {
-    width: 135px;
-}
-
-#informePDF table.hospital-header-table .hospital-info-cell {
-    text-align: left;
-}
-
-#informePDF table.hospital-header-table .hospital-info-cell h1 {
-    text-align: left !important;
-}
-
 #informePDF p.food-name {
     text-align: left !important;
     font-weight: normal !important;
