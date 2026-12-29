@@ -20,9 +20,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   window.APP_LANGUAGE = language;
-  applyLanguage(language);
-  installDynamicQuestionnaireTranslation(language);
-  initializeDates();
+applyLanguage(language);
+// PRUEBA: desactivamos temporalmente la traducción dinámica ACT/TAI
+// installDynamicQuestionnaireTranslation(language);
+initializeDates();
 
 
   // Tradueix només els textos visibles que ACT i TAI creen dinàmicament.
