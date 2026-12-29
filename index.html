@@ -239,8 +239,12 @@ function applyLanguage(lang) {
  document.querySelectorAll('.choice span').forEach(span=>{if(!span.dataset.originalText)span.dataset.originalText=span.textContent;span.textContent=tr(span.dataset.originalText);});
  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('primary',b.dataset.lang===lang));
  makeSummary();
+  
+  if (catalogData) {
+    renderCatalog();
+  }
 }
-
+  
   let catalogData = null;
 
 function renderCatalog() {
