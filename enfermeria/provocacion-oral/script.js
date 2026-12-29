@@ -147,6 +147,11 @@ function actualizarDosis() {
         return item.id === idAlimento;
     });
 
+    if (!alimento) {
+    resultado.innerHTML = '<p class="empty-message">Alimento no encontrado.</p>';
+    return;
+}
+
     // Mostrar el campo manual para frutas
     if (alimento.tipo === 'manual') {
 
