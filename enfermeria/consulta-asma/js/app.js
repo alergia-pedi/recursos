@@ -19,8 +19,57 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  window.APP_LANGUAGE = language;
   applyLanguage(language);
+  installDynamicQuestionnaireTranslation(language);
   initializeDates();
+
+
+  // Tradueix només els textos visibles que ACT i TAI creen dinàmicament.
+  // No modifica valors de resposta, puntuacions ni condicions de càlcul.
+  function installDynamicQuestionnaireTranslation(selectedLanguage) {
+    if (selectedLanguage !== 'ca') return;
+    const dictionary = window.DYNAMIC_TRANSLATIONS?.ca || {};
+    const normalize = (value) => value.replace(/\s+/g, ' ').trim();
+
+    function translateTextNode(node) {
+      const original = normalize(node.nodeValue || '');
+      if (!original) return;
+      if (dictionary[original]) {
+        const rawText = node.nodeValue.trim();
+        node.nodeValue = node.nodeValue.replace(rawText, dictionary[original]);
+        return;
+      }
+      let match = original.match(/^(\d+) de (\d+)$/);
+      if (match) { node.nodeValue = node.nodeValue.replace(original, `${match[1]} de ${match[2]}`); return; }
+      match = original.match(/^(\d+)\/(\d+) contestados$/);
+      if (match) { node.nodeValue = node.nodeValue.replace(original, `${match[1]}/${match[2]} respostes`); return; }
+      match = original.match(/^(\d+)\/(\d+) preguntas contestadas$/);
+      if (match) { node.nodeValue = node.nodeValue.replace(original, `${match[1]}/${match[2]} preguntes respostes`); }
+    }
+
+    function translateTree(root) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node; while ((node = walker.nextNode())) translateTextNode(node);
+    }
+
+    const containers = ['actContainer', 'taiContainer'];
+    containers.forEach((id) => {
+      const element = document.getElementById(id);
+      if (!element) return;
+      translateTree(element);
+      const observer = new MutationObserver((records) => {
+        records.forEach((record) => {
+          if (record.type === 'characterData') translateTextNode(record.target);
+          record.addedNodes?.forEach((node) => {
+            if (node.nodeType === Node.TEXT_NODE) translateTextNode(node);
+            else if (node.nodeType === Node.ELEMENT_NODE) translateTree(node);
+          });
+        });
+      });
+      observer.observe(element, { childList: true, subtree: true, characterData: true });
+    });
+  }
 
   function initializeDates() {
     const now = new Date();
