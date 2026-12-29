@@ -275,7 +275,12 @@ card.appendChild(description);
 container.appendChild(card);
       
       card.addEventListener('click', function() {
-    window.location.href = resource.url;
+    const destination = new URL(resource.url, window.location.href);
+    // Solo la consulta de asma necesita recibir el idioma en su URL.
+    if (resource.id === 'consulta-asma') {
+        destination.searchParams.set('lang', currentLanguage);
+    }
+    window.location.href = destination.href;
 });
 });
 }  

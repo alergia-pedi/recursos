@@ -1,4 +1,3 @@
-
 {
   "enfermeria": [
     {
@@ -13,6 +12,19 @@
       },
       "icono": "💉",
       "url": "enfermeria/provocacion-oral/"
+    },
+    {
+      "id": "consulta-asma",
+      "nombre": {
+        "es": "Consulta de enfermería de asma",
+        "ca": "Consulta d’infermeria d’asma"
+      },
+      "descripcion": {
+        "es": "Registro de la visita, cuestionarios y tratamiento",
+        "ca": "Registre de la visita, qüestionaris i tractament"
+      },
+      "icono": "🫁",
+      "url": "enfermeria/consulta-asma/"
     }
   ],
   "medicos": []
