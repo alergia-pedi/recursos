@@ -32,21 +32,39 @@ document.addEventListener('DOMContentLoaded', () => {
     const dictionary = window.DYNAMIC_TRANSLATIONS?.ca || {};
     const normalize = (value) => value.replace(/\s+/g, ' ').trim();
 
-    function translateTextNode(node) {
-      const original = normalize(node.nodeValue || '');
-      if (!original) return;
-      if (dictionary[original]) {
-        const rawText = node.nodeValue.trim();
-        node.nodeValue = node.nodeValue.replace(rawText, dictionary[original]);
+   
+function translateTextNode(node) {
+    const original = normalize(node.nodeValue || '');
+    if (!original) return;
+
+    if (dictionary[original]) {
+        const translated = dictionary[original];
+
+        // Evita modificar el nodo si la traducción es idéntica.
+        if (translated !== original) {
+            const rawText = node.nodeValue.trim();
+            node.nodeValue = node.nodeValue.replace(rawText, translated);
+        }
         return;
-      }
-      let match = original.match(/^(\d+) de (\d+)$/);
-      if (match) { node.nodeValue = node.nodeValue.replace(original, `${match[1]} de ${match[2]}`); return; }
-      match = original.match(/^(\d+)\/(\d+) contestados$/);
-      if (match) { node.nodeValue = node.nodeValue.replace(original, `${match[1]}/${match[2]} respostes`); return; }
-      match = original.match(/^(\d+)\/(\d+) preguntas contestadas$/);
-      if (match) { node.nodeValue = node.nodeValue.replace(original, `${match[1]}/${match[2]} preguntes respostes`); }
     }
+
+    let match = original.match(/^(\d+) de (\d+)$/);
+    if (match) {
+        node.nodeValue = node.nodeValue.replace(original, `${match[1]} de ${match[2]}`);
+        return;
+    }
+
+    match = original.match(/^(\d+)\/(\d+) contestados$/);
+    if (match) {
+        node.nodeValue = node.nodeValue.replace(original, `${match[1]}/${match[2]} respostes`);
+        return;
+    }
+
+    match = original.match(/^(\d+)\/(\d+) preguntas contestadas$/);
+    if (match) {
+        node.nodeValue = node.nodeValue.replace(original, `${match[1]}/${match[2]} preguntes respostes`);
+    }
+}
 
     function translateTree(root) {
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
