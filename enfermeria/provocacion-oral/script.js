@@ -490,6 +490,12 @@ async function generarInformePDF() {
     });
 
     if (!alimento) {
+    dosisTotal.textContent = 'Alimento no encontrado';
+    dosisManual.hidden = true;
+    return;
+}
+
+    if (!alimento) {
         alert('No se ha podido identificar el alimento.');
         return;
     }
