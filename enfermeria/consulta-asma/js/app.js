@@ -48,11 +48,10 @@ function translateTextNode(node) {
         return;
     }
 
-    let match = original.match(/^(\d+) de (\d+)$/);
-    if (match) {
-        node.nodeValue = node.nodeValue.replace(original, `${match[1]} de ${match[2]}`);
-        return;
-    }
+let match = original.match(/^(\d+) de (\d+)$/);
+if (match) {
+    return;
+}
 
     match = original.match(/^(\d+)\/(\d+) contestados$/);
     if (match) {
