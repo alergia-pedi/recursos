@@ -579,107 +579,90 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // ==================================================
-    // CALCULAR TAI 1-10
-    // ==================================================
+  // ==================================================
+// CALCULAR TAI 1-10
+// ==================================================
 
-    function calculateTAI() {
+function calculateTAI() {
 
-        let total = 0;
-        let answered = 0;
+    let total = 0;
+    let answered = 0;
 
-        for (let i = 1; i <= 10; i++) {
+    for (let i = 1; i <= 10; i++) {
 
-            const selected =
-                taiContainer.querySelector(
-                    `input[name="tai${i}"]:checked`
-                );
+        const selected =
+            taiContainer.querySelector(
+                `input[name="tai${i}"]:checked`
+            );
 
-            if (selected) {
+        if (selected) {
 
-                total += Number(selected.value);
-
-                answered++;
-
-            }
+            total += Number(selected.value);
+            answered++;
 
         }
-
-
-        // Actualizar progreso
-        updateTAIProgress(answered, 10);
-
-
-        // Puntuación
-        document.getElementById(
-            "taiScore"
-        ).textContent = total;
-        document.getElementById("taiSummaryScore").textContent = total;
-
-
-        // Todavía incompleto
-        if (answered < 10) {
-
-            document.getElementById(
-                "taiLevel"
-            ).innerHTML = `
-                <span class="text-secondary">
-                    ${answered}/10 preguntas contestadas
-                </span>
-            `;
-            
- // Actualizar también el resumen inferior
-    document.getElementById("taiSummaryLevel").textContent =
-        document.getElementById("taiLevel").textContent.trim();
-            updatePatterns();
-
-            return;
-        }
-
-
-        // Interpretación
-        if (total === 50) {
-
-            document.getElementById(
-                "taiLevel"
-            ).innerHTML = `
-                <span class="tai-level-badge tai-level-good">
-                    ${taiResultText("Buena adhesión", "Bona adhesió")}
-                </span>
-            `;
-
-        } else if (total >= 46) {
-
-            document.getElementById(
-              "taiLevel"
-            ).innerHTML = `
-                <span class="tai-level-badge tai-level-intermediate">
-                    ${taiResultText("Adhesión intermedia", "Adhesió intermèdia")}
-                </span>
-            `;
-
-        } else {
-
-            document.getElementById(
-                "taiLevel"
-            ).innerHTML = `
-                <span class="tai-level-badge tai-level-bad">
-                    ${taiResultText("Mala adhesión", "Mala adhesió")}
-                </span>
-            `;
-
-        }
-
-        }
-
-// Actualizar también el resumen inferior
-document.getElementById("taiSummaryLevel").textContent =
-    document.getElementById("taiLevel").textContent.trim();
-
-updatePatterns();
 
     }
 
+    // Actualizar progreso
+    updateTAIProgress(answered, 10);
+
+    // Puntuación
+    document.getElementById("taiScore").textContent = total;
+    document.getElementById("taiSummaryScore").textContent = total;
+
+    // Todavía incompleto
+    if (answered < 10) {
+
+        document.getElementById("taiLevel").innerHTML = `
+            <span class="text-secondary">
+                ${answered}/10 preguntas contestadas
+            </span>
+        `;
+
+        // Actualizar resumen inferior
+        document.getElementById("taiSummaryLevel").textContent =
+            document.getElementById("taiLevel").textContent.trim();
+
+        updatePatterns();
+
+        return;
+    }
+
+    // Interpretación
+    if (total === 50) {
+
+        document.getElementById("taiLevel").innerHTML = `
+            <span class="tai-level-badge tai-level-good">
+                ${taiResultText("Buena adhesión", "Bona adhesió")}
+            </span>
+        `;
+
+    } else if (total >= 46) {
+
+        document.getElementById("taiLevel").innerHTML = `
+            <span class="tai-level-badge tai-level-intermediate">
+                ${taiResultText("Adhesión intermedia", "Adhesió intermèdia")}
+            </span>
+        `;
+
+    } else {
+
+        document.getElementById("taiLevel").innerHTML = `
+            <span class="tai-level-badge tai-level-bad">
+                ${taiResultText("Mala adhesión", "Mala adhesió")}
+            </span>
+        `;
+
+    }
+
+    // Actualizar resumen inferior
+    document.getElementById("taiSummaryLevel").textContent =
+        document.getElementById("taiLevel").textContent.trim();
+
+    updatePatterns();
+
+}
 
     // ==================================================
     // CALCULAR ÍTEMS 11-12
