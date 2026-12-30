@@ -669,15 +669,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function getInterpretation(score) {
 
+        const isCatalan = window.APP_LANGUAGE === "ca";
+
         if (score >= 20) {
-            return "Asma controlada";
+            return isCatalan ? "Asma controlada" : "Asma controlada";
         }
 
         if (score >= 16) {
-            return "Asma parcialmente controlada";
+            return isCatalan
+                ? "Asma parcialment controlada"
+                : "Asma parcialmente controlada";
         }
 
-        return "Asma no controlada";
+        return isCatalan ? "Asma no controlada" : "Asma no controlada";
     }
 
 

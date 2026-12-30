@@ -16,6 +16,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     loadTAI();
 
+    // Traduce únicamente los resultados; preguntas y respuestas siguen en castellano.
+    function taiResultText(spanishText, catalanText) {
+        return window.APP_LANGUAGE === "ca" ? catalanText : spanishText;
+    }
+
+
 
     // ==================================================
     // CARGAR TAI
@@ -634,7 +640,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 "taiLevel"
             ).innerHTML = `
                 <span class="tai-level-badge tai-level-good">
-                    Buena adhesión
+                    ${taiResultText("Buena adhesión", "Bona adhesió")}
                 </span>
             `;
 
@@ -644,7 +650,7 @@ document.addEventListener("DOMContentLoaded", function () {
               "taiLevel"
             ).innerHTML = `
                 <span class="tai-level-badge tai-level-intermediate">
-                    Adhesión intermedia
+                    ${taiResultText("Adhesión intermedia", "Adhesió intermèdia")}
                 </span>
             `;
 
@@ -654,7 +660,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 "taiLevel"
             ).innerHTML = `
                 <span class="tai-level-badge tai-level-bad">
-                    Mala adhesión
+                    ${taiResultText("Mala adhesión", "Mala adhesió")}
                 </span>
             `;
 
@@ -834,7 +840,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (erraticTotal < 25) {
 
             erraticElement.textContent =
-                "Incumplimiento presente";
+                taiResultText("Incumplimiento presente", "Incompliment present");
 
             erraticElement.className =
                 "tai-pattern-result pattern-negative";
@@ -845,7 +851,7 @@ document.addEventListener("DOMContentLoaded", function () {
         } else {
 
             erraticElement.textContent =
-                "No identificado";
+                taiResultText("No identificado", "No identificat");
 
             erraticElement.className =
                 "tai-pattern-result pattern-positive";
@@ -884,7 +890,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (deliberateTotal < 25) {
 
             deliberateElement.textContent =
-                "Incumplimiento presente";
+                taiResultText("Incumplimiento presente", "Incompliment present");
 
             deliberateElement.className =
                 "tai-pattern-result pattern-negative";
@@ -895,7 +901,7 @@ document.addEventListener("DOMContentLoaded", function () {
         } else {
 
             deliberateElement.textContent =
-                "No identificado";
+                taiResultText("No identificado", "No identificat");
 
             deliberateElement.className =
                 "tai-pattern-result pattern-positive";
@@ -934,7 +940,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (professionalTotal < 4) {
 
             unconsciousElement.textContent =
-                "Incumplimiento presente";
+                taiResultText("Incumplimiento presente", "Incompliment present");
 
             unconsciousElement.className =
                 "tai-pattern-result pattern-negative";
@@ -945,7 +951,7 @@ document.addEventListener("DOMContentLoaded", function () {
         } else {
 
             unconsciousElement.textContent =
-                "No identificado";
+                taiResultText("No identificado", "No identificat");
 
             unconsciousElement.className =
                 "tai-pattern-result pattern-positive";
@@ -1015,15 +1021,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         if (erraticTotal < 25) {
-            patterns.push("Errático");
+            patterns.push(taiResultText("Errático", "Erràtic"));
         }
 
         if (deliberateTotal < 25) {
-            patterns.push("Deliberado");
+            patterns.push(taiResultText("Deliberado", "Deliberat"));
         }
 
         if (professionalTotal < 4) {
-            patterns.push("Inconsciente");
+            patterns.push(taiResultText("Inconsciente", "Inconscient"));
         }
 
 
@@ -1031,7 +1037,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             patternElement.innerHTML = `
                 <span class="text-success fw-bold">
-                    No se identifica un patrón de incumplimiento
+                    ${taiResultText("No se identifica un patrón de incumplimiento", "No s’identifica cap patró d’incompliment")}
                 </span>
             `;
 
