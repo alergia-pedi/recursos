@@ -614,6 +614,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById(
             "taiScore"
         ).textContent = total;
+        document.getElementById("taiSummaryScore").textContent = total;
 
 
         // Todavía incompleto
@@ -626,7 +627,10 @@ document.addEventListener("DOMContentLoaded", function () {
                     ${answered}/10 preguntas contestadas
                 </span>
             `;
-
+            
+ // Actualizar también el resumen inferior
+    document.getElementById("taiSummaryLevel").textContent =
+        document.getElementById("taiLevel").textContent.trim();
             updatePatterns();
 
             return;
@@ -666,6 +670,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
+        }
+
+// Actualizar también el resumen inferior
+document.getElementById("taiSummaryLevel").textContent =
+    document.getElementById("taiLevel").textContent.trim();
+
+updatePatterns();
+        
         updatePatterns();
     }
 
@@ -1012,7 +1024,10 @@ document.addEventListener("DOMContentLoaded", function () {
                     Pendiente de completar
                 </span>
             `;
-
+            
+document.getElementById("taiSummaryPattern").textContent =
+    patternElement.textContent.trim();
+         
             return;
         }
 
@@ -1050,6 +1065,9 @@ document.addEventListener("DOMContentLoaded", function () {
             `;
 
         }
+        // ACTUALIZAR EL RESUMEN INFERIOR
+document.getElementById("taiSummaryPattern").textContent =
+    patternElement.textContent.trim();
     }
 
 });
