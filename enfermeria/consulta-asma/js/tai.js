@@ -677,8 +677,7 @@ document.getElementById("taiSummaryLevel").textContent =
     document.getElementById("taiLevel").textContent.trim();
 
 updatePatterns();
-        
-        updatePatterns();
+
     }
 
 
