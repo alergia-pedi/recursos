@@ -515,12 +515,10 @@ function renderCatalog() {
     card.appendChild(description);
 
     card.addEventListener('click', () => {
-      // La consulta de asma debe recibir el idioma elegido en la bienvenida.
-      const destination = new URL(resource.url, window.location.href);
-      if (resource.id === 'consulta-asma') {
-        destination.searchParams.set('lang', currentLanguage);
-      }
-      window.location.href = destination.href;
+    // Todos los recursos reciben el idioma elegido en la bienvenida.
+const destination = new URL(resource.url, window.location.href);
+destination.searchParams.set('lang', currentLanguage);
+window.location.href = destination.href;
     });
 
     container.appendChild(card);
